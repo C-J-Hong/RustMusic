@@ -2,7 +2,7 @@
 
 # RustMusic 下载文件选择指南
 
-前往 [Releases 页面](https://github.com/LingyunStudio/RustMusic/releases/latest) 后，底部的 **Assets** 会列出各平台安装包及附加文件。请按自己的操作系统和芯片架构挑选对应的一个安装包下载即可。
+前往 [Releases 页面](https://github.com/C-J-Hong/RustMusic/releases/latest) 后，底部的 **Assets** 会列出各平台安装包及附加文件。请按自己的操作系统和芯片架构挑选对应的一个安装包下载即可。
 
 ## 快速对照表
 

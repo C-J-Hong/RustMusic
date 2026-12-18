@@ -4,6 +4,7 @@ use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
+#[cfg(not(windows))]
 use percent_encoding::{utf8_percent_encode, AsciiSet, CONTROLS};
 use souvlaki::{
     MediaControlEvent, MediaControls, MediaMetadata, MediaPlayback, MediaPosition, PlatformConfig,
@@ -159,7 +160,9 @@ fn run(app: AppHandle, rx: Receiver<SmtcMsg>, tx: Sender<SmtcMsg>) {
     }
 }
 
-/// 设置一次完整的系统浮窗元数据 + 播放状态
+/// 设置一次完整的系统浮窗元数据 + 播放状态。
+/// 封面打不开时 souvlaki 会在提交前返回，歌名和歌手也不会写进系统会话；
+/// 这时丢掉封面再交一次，保证岛仔和系统浮窗至少能看到曲目。
 fn set_track(
     controls: &mut MediaControls,
     i: &TrackInfo,
@@ -167,13 +170,10 @@ fn set_track(
     pos_ms: u64,
     cover: Option<&str>,
 ) {
-    let _ = controls.set_metadata(MediaMetadata {
-        title: Some(&i.title),
-        artist: Some(&i.artist),
-        album: Some(&i.album),
-        duration: Some(Duration::from_millis(i.duration_ms)),
-        cover_url: cover,
-    });
+    if publish_metadata(controls, i, cover).is_err() && cover.is_some() {
+        eprintln!("SMTC 封面提交失败，改为只提交曲目信息");
+        let _ = publish_metadata(controls, i, None);
+    }
     let pos = MediaPosition(Duration::from_millis(pos_ms));
     let _ = controls.set_playback(if playing {
         MediaPlayback::Playing {
@@ -279,13 +279,42 @@ fn cover_uri(p: &str, app: &AppHandle, refresh: Sender<SmtcMsg>) -> Option<Strin
     None
 }
 
-/// 本地路径 → file:// URI（% 必须编码：路径含 "100% Rock" 之类时
-/// 不编码会让 SMTC 的 URI 解析直接失败）
-fn file_uri(p: &str) -> String {
-    let norm = p.replace('\\', "/");
-    format!("file:///{}", utf8_percent_encode(&norm, FRAGMENT))
+fn publish_metadata(
+    controls: &mut MediaControls,
+    i: &TrackInfo,
+    cover: Option<&str>,
+) -> Result<(), souvlaki::Error> {
+    controls.set_metadata(MediaMetadata {
+        title: Some(&i.title),
+        artist: Some(&i.artist),
+        album: Some(&i.album),
+        duration: Some(Duration::from_millis(i.duration_ms)),
+        cover_url: cover,
+    })
 }
 
+/// 本地封面路径 → souvlaki 的 cover_url。
+///
+/// Windows（souvlaki 0.8）只剥掉前缀 `file://`，剩下的字符串原样交给
+/// `StorageFile::GetFileFromPathAsync`。标准 URI `file:///E:/100%25%20Rock/cover.jpg`
+/// 剥完是 `/E:/100%25%20Rock/cover.jpg`，文件打不开；这个错误发生在
+/// `DisplayUpdater.Update()` 之前，歌名和歌手也不会进入系统会话。
+/// 因此这里必须是 `file://` 加原生路径，不能百分号编码，也不能多一道斜杠。
+///
+/// 其它平台仍用标准 file URI：MPRIS / macOS 按 URI 取封面。
+fn file_uri(p: &str) -> String {
+    #[cfg(windows)]
+    {
+        format!("file://{p}")
+    }
+    #[cfg(not(windows))]
+    {
+        let norm = p.replace('\\', "/");
+        format!("file:///{}", utf8_percent_encode(&norm, FRAGMENT))
+    }
+}
+
+#[cfg(not(windows))]
 const FRAGMENT: &AsciiSet = &CONTROLS
     .add(b' ')
     .add(b'"')
@@ -297,3 +326,23 @@ const FRAGMENT: &AsciiSet = &CONTROLS
     .add(b'?')
     .add(b'{')
     .add(b'}');
+
+#[cfg(test)]
+mod tests {
+    use super::file_uri;
+
+    #[test]
+    fn local_cover_path_survives_souvlaki_prefix_strip() {
+        let path = r"E:\Hong\100% Rock\cover.jpg";
+        let uri = file_uri(path);
+        #[cfg(windows)]
+        {
+            // souvlaki 0.8 反复去掉开头的 `file://`，剩下的必须仍是原生路径。
+            assert_eq!(uri.trim_start_matches("file://"), path);
+        }
+        #[cfg(not(windows))]
+        {
+            assert_eq!(uri, "file:///E:/Hong/100%25%20Rock/cover.jpg");
+        }
+    }
+}

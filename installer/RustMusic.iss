@@ -12,7 +12,7 @@
 #define MyAppVersion Copy(RawVersion, 1, Len(RawVersion) - 2)
 
 [Setup]
-AppId={{B7DA4657-0D10-4718-A6D5-A02863D39352}
+AppId={{3F6A8C21-9B47-4E15-A6D2-1C8E5F70B4A9}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}

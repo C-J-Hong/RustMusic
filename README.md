@@ -1,5 +1,7 @@
 **语言 / Language**: [简体中文](README.md) | [English](README.en.md)
 
+本仓库基于原作者项目 [LingyunStudio/RustMusic](https://github.com/LingyunStudio/RustMusic) 修改。发布包和应用内更新都指向 [C-J-Hong/RustMusic](https://github.com/C-J-Hong/RustMusic)。
+
 # RustMusic 🎵
 
 一款用 **Rust + Tauri 2 + React** 打造的高性能、精美界面的跨平台桌面音乐播放器。
@@ -152,7 +154,7 @@ RustMusic 设计了一套高效的**事件驱动状态唤醒 + 延迟重休眠**
 
 ## 📦 下载安装
 
-前往 [Releases](https://github.com/LingyunStudio/RustMusic/releases/latest) 下载对应平台安装包（不知道选哪个文件可查看 [下载文件选择指南](DOWNLOAD.md)）：
+前往 [Releases](https://github.com/C-J-Hong/RustMusic/releases/latest) 下载对应平台安装包（不知道选哪个文件可查看 [下载文件选择指南](DOWNLOAD.md)）：
 
 - **Windows**（10/11 x64）：`RustMusic_<版本>_x64-setup.exe`（Inno Setup 安装器）
 - **macOS**（Apple Silicon / Intel，实验性支持）：`RustMusic_<版本>_aarch64.dmg` / `RustMusic_<版本>_x64.dmg`
@@ -205,7 +207,7 @@ cd src-tauri && cargo test --bin rustmusic --locked
   npm run tauri icon scripts/icon-tool/icon-1024.png   # 重新生成全平台图标
   ```
 
-- **自定义更新源**：自动更新源默认为 `LingyunStudio/RustMusic`，可用环境变量 `RUSTMUSIC_UPDATE_REPO`（`owner/name`）指向测试 / 内部仓库。
+- **自定义更新源**：自动更新源默认为 `C-J-Hong/RustMusic`，可用环境变量 `RUSTMUSIC_UPDATE_REPO`（`owner/name`）指向测试 / 内部仓库。
 - **Windows 安装包**：需先安装 [Inno Setup 6](https://jrsoftware.org/isinfo.php)，并把 `installer/build.ps1` 中的 `$Iscc` 改成本机 `ISCC.exe` 的路径（默认 `D:\InnoSetup6\ISCC.exe`），然后运行 `powershell -ExecutionPolicy Bypass -File installer\build.ps1`（输出于 `installer/output/`；加 `-SkipBuild` 可跳过构建直接用现有产物打包）。
 - **发布流程**：Windows x64 安装包由维护者本地打包并使用离线私钥签名（`installer/signing.key` 不出本机）；推送 `v<版本>` tag 触发 `release.yml` 在云端自动构建 **Linux（x64 / arm64）与 macOS（Apple Silicon / Intel）** 安装包并上传至草稿 Release，补齐本地 Windows 包与各平台离线 `.sig` 签名后手动转正发布。
 

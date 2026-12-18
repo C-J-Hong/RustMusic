@@ -2,7 +2,7 @@
 
 # RustMusic Download Guide
 
-Visit the [Releases page](https://github.com/LingyunStudio/RustMusic/releases/latest) and look under **Assets** at the bottom of the release. Choose the single installer matching your operating system and CPU architecture.
+Visit the [Releases page](https://github.com/C-J-Hong/RustMusic/releases/latest) and look under **Assets** at the bottom of the release. Choose the single installer matching your operating system and CPU architecture.
 
 ## Quick Reference
 

@@ -1,5 +1,7 @@
 **Language / 语言**: [简体中文](README.md) | [English](README.en.md)
 
+This repository is modified from the original project [LingyunStudio/RustMusic](https://github.com/LingyunStudio/RustMusic). Releases and in-app updates point to [C-J-Hong/RustMusic](https://github.com/C-J-Hong/RustMusic).
+
 # RustMusic 🎵
 
 A high-performance, crafted cross-platform desktop music player built with **Rust + Tauri 2 + React**.
@@ -152,7 +154,7 @@ RustMusic implements an **event-driven state wake + delayed re-suspend** archite
 
 ## 📦 Download & Install
 
-Head to [Releases](https://github.com/LingyunStudio/RustMusic/releases/latest) to download the installer for your platform (see [DOWNLOAD.en.md](DOWNLOAD.en.md) for a detailed file selection guide):
+Head to [Releases](https://github.com/C-J-Hong/RustMusic/releases/latest) to download the installer for your platform (see [DOWNLOAD.en.md](DOWNLOAD.en.md) for a detailed file selection guide):
 
 - **Windows** (10/11 x64): `RustMusic_<version>_x64-setup.exe` (Inno Setup installer)
 - **macOS** (Apple Silicon / Intel, experimental): `RustMusic_<version>_aarch64.dmg` / `RustMusic_<version>_x64.dmg`
@@ -205,7 +207,7 @@ Additional notes:
   npm run tauri icon scripts/icon-tool/icon-1024.png   # Regenerate all platform icons
   ```
 
-- **Custom update repository**: Defaults to `LingyunStudio/RustMusic`; override with `RUSTMUSIC_UPDATE_REPO` (`owner/name`) for staging or internal repos.
+- **Custom update repository**: Defaults to `C-J-Hong/RustMusic`; override with `RUSTMUSIC_UPDATE_REPO` (`owner/name`) for staging or internal repos.
 - **Windows installer**: Install [Inno Setup 6](https://jrsoftware.org/isinfo.php), point `$Iscc` in `installer/build.ps1` to your local `ISCC.exe` (default `D:\InnoSetup6\ISCC.exe`), and run `powershell -ExecutionPolicy Bypass -File installer\build.ps1` (outputs to `installer/output/`; pass `-SkipBuild` to repackage existing binaries).
 - **Release workflow**: Windows x64 packages are built and signed offline on the maintainer's machine (`installer/signing.key` never leaves local storage). Pushing a `v<version>` tag triggers `release.yml` to build **Linux (x64 / arm64) and macOS (Apple Silicon / Intel)** artifacts in the cloud and upload them to a draft Release; local Windows builds and offline `.sig` signatures are attached before publishing.
 

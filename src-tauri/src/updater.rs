@@ -21,7 +21,7 @@ use tauri::{AppHandle, Emitter};
 
 /// GitHub 仓库（owner/name），自动更新默认从这里拉取最新 Release。
 /// 可用环境变量 RUSTMUSIC_UPDATE_REPO（"owner/name"）覆盖，用于测试/内部渠道发布
-const GITHUB_REPO: &str = "LingyunStudio/RustMusic";
+const GITHUB_REPO: &str = "C-J-Hong/RustMusic";
 
 fn update_repo() -> String {
     match std::env::var("RUSTMUSIC_UPDATE_REPO") {
@@ -358,7 +358,7 @@ fn download_dir() -> PathBuf {
 ///（installer/signing.key，不入库），发布流水线对安装包签名并随附件上传
 ///（<安装包名>.sig）。公钥内置使更新校验不依赖 GitHub 的可信度：
 /// 发布账号被盗也只能推送会被验签拒绝的文件
-const UPDATE_PUBKEY: &str = "cd75f7f605c81473c5096f4da54436782bb9531f678984637ab7d99c79fd0033";
+const UPDATE_PUBKEY: &str = "d2aae235bf657c67b2f31b0918bd420bf38d478eca4b3054c2dbb8d283c3f653";
 
 /// 校验下载文件的 ed25519 签名（sig 为 64 字节签名 hex）
 fn verify_signature(file: &std::path::Path, sig_hex: &str, pubkey_hex: &str) -> Result<(), String> {

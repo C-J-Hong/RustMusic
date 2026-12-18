@@ -24,7 +24,7 @@ interface UpdateStore {
   setProgress(received: number, total: number): void;
 }
 
-const RELEASES_URL = "https://github.com/LingyunStudio/RustMusic/releases/latest";
+const RELEASES_URL = "https://github.com/C-J-Hong/RustMusic/releases/latest";
 
 const useUpdateStore = create<UpdateStore>()((set, get) => ({
   open: false,
